@@ -19,26 +19,26 @@
   <meta property="og:image:alt" content="Puzzle Club: fun crosswords, made by hand">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Phones go straight to their store as soon as this page opens: AppGallery on
-       Huawei phones, Google Play on other Android phones. Link previews (WhatsApp,
-       Facebook and the rest) never run this, so the shared card stays the same.
-       Computers, iPhones and iPads stay on the page. To see the page itself on a
-       phone, add ?stay to the address: mubarak483.github.io/?stay
+  <!-- Phones go straight to their store as soon as this page opens: the App Store
+       on iPhones and iPads, AppGallery on Huawei phones, Google Play on other
+       Android phones. Link previews (WhatsApp, Facebook and the rest) never run
+       this, so the shared card stays the same. Computers stay on the page. To see
+       the page itself on a phone, add ?stay to the address: mubarak483.github.io/?stay
 
        iPhones and iPads (an iPad can call itself a Mac, so a touch screen gives it
-       away) are marked first, before anything is drawn: there the page hides the
-       Google Play and AppGallery badges and the banner's Google Play link, and
-       shows only the "Coming soon to the App Store" button (see .soon). Apple
-       doesn't want iPhone users sent to other stores. -->
+       away) are marked first, before anything is drawn: if one stays on the page,
+       it sees only the App Store badge, and a tap on the banner opens the App
+       Store too. Apple doesn't want iPhone users sent to other stores. -->
   <script>
     (function () {
       var ua = navigator.userAgent || '';
-      if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
-        document.documentElement.classList.add('apple');
-      }
+      var apple = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      if (apple) document.documentElement.classList.add('apple');
       if (/[?&]stay\b/.test(location.search)) return;
       if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp|telegram|slack|discord|twitter|linkedin|skype/i.test(ua)) return;
-      if (/huawei|harmonyos/i.test(ua)) {
+      if (apple) {
+        location.replace('https://apps.apple.com/app/id6826737635');
+      } else if (/huawei|harmonyos/i.test(ua)) {
         location.replace('https://appgallery.huawei.com/app/C118849817');
       } else if (/android/i.test(ua)) {
         location.replace('https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles');
@@ -79,8 +79,9 @@
       color: #f3ecff;
     }
     /* The whole dark banner is one big link: a tap anywhere on it opens Google
-       Play (AppGallery on Huawei phones, see the script at the bottom). The two
-       store badges sit on top of it (z-index 2), so each still opens its own store. */
+       Play (AppGallery on Huawei phones, the App Store on iPhones and iPads, see
+       the script at the bottom). The store badges sit on top of it (z-index 2),
+       so each still opens its own store. */
     .hero-link {
       position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1;
       -webkit-tap-highlight-color: transparent;
@@ -98,10 +99,14 @@
       box-shadow: 0 3px 0 var(--green-deep);
     }
     .play:hover { background: #95e6a0; }
-    /* The two stores, each as a badge picture next to this page:
-       google-play-badge.png and appgallery-badge.png, matching in style. If a
-       badge picture is missing, its link shows as a plain button instead (the
-       AppGallery one in Huawei red), so the page never shows a broken image. */
+    /* The three stores, each as a badge picture next to this page:
+       app-store-badge.svg, google-play-badge.png and appgallery-badge.png,
+       matching in style. The App Store one is Apple's own badge file, used as
+       it comes (Apple doesn't allow it to be changed), and it comes first in
+       the row, as Apple's badge rules ask. If a badge picture is
+       missing, its link shows as a plain button instead (the App Store one in
+       black, the AppGallery one in Huawei red), so the page never shows a
+       broken image. */
     .stores { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .store { position: relative; z-index: 2; display: inline-block; line-height: 0; border-radius: 10px; }
     .store img { display: block; height: 58px; width: auto; }
@@ -110,23 +115,10 @@
     .store.no-badge .play { display: inline-flex; }
     .play.gallery { background: #cf0a2c; color: #fff; box-shadow: 0 3px 0 #9e0822; }
     .play.gallery:hover { background: #b8092a; }
-    /* The App Store version is on its way: a button-shaped note beside the
-       badges, the same height and shape, in the page's own lavender. It's
-       the only one on iPhones and iPads, which see neither Android badge and
-       no Google Play link on the banner. It isn't a link, and it sits above
-       the banner's link (z-index 2) so a tap on it opens nothing. No Apple
-       logo or Apple badge until the app is on the App Store: Apple only
-       allows those then, and the App Store badge will replace this note. */
-    .soon {
-      position: relative; z-index: 2; margin: 0;
-      display: inline-flex; flex-direction: column; justify-content: center;
-      height: 58px; padding: 0 18px; border-radius: 10px;
-      border: 2px solid var(--lavender); color: var(--lavender);
-      line-height: 1.05; cursor: default; -webkit-user-select: none; user-select: none;
-    }
-    .soon-small { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
-    .soon-big { font-size: 1.3rem; font-weight: 800; }
-    html.apple .store, html.apple .hero-link { display: none; }
+    .play.apple-store { background: #000; color: #fff; box-shadow: 0 3px 0 #444; }
+    .play.apple-store:hover { background: #222; }
+    /* iPhones and iPads see only the App Store badge. */
+    html.apple .store:not(.app-store) { display: none; }
 
     .grid { display: grid; grid-template-columns: repeat(7, 48px); grid-template-rows: repeat(7, 48px); gap: 6px; }
     .c {
@@ -169,21 +161,23 @@
 </head>
 <body>
   <header class="hero">
-    <!-- A tap anywhere on this banner opens Google Play, or AppGallery on Huawei phones
-         (the badges open their own store). -->
+    <!-- A tap anywhere on this banner opens Google Play, or AppGallery on Huawei phones,
+         or the App Store on iPhones and iPads (the badges open their own store). -->
     <a class="hero-link" href="https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles" tabindex="-1" aria-hidden="true"></a>
     <div class="hero-inner">
       <div>
         <h1>Puzzle Club</h1>
         <p class="lede">Fun crosswords, made by hand.</p>
         <div class="stores">
+          <a class="store app-store" href="https://apps.apple.com/app/id6826737635">
+            <img src="app-store-badge.svg" alt="Download on the App Store" onerror="this.parentNode.classList.add('no-badge')"><span class="play apple-store">Download on the App Store</span>
+          </a>
           <a class="store" href="https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles">
             <img src="google-play-badge.png" alt="Get it on Google Play" onerror="this.parentNode.classList.add('no-badge')"><span class="play">Get it on Google Play</span>
           </a>
           <a class="store" href="https://appgallery.huawei.com/app/C118849817">
             <img src="appgallery-badge.png" alt="Get it on AppGallery" onerror="this.parentNode.classList.add('no-badge')"><span class="play gallery">Get it on AppGallery</span>
           </a>
-          <p class="soon"><span class="soon-small">Coming soon to </span><span class="soon-big">the App Store</span></p>
         </div>
       </div>
       <!-- A real mini crossword in the game's colors: PUZZLE, LETTERS and RELAX
@@ -224,11 +218,14 @@
       g.appendChild(d);
     }));
 
+    // iPhones and iPads: a tap on the banner opens the App Store.
     // Huawei phones: most newer ones have no Google Play, so a tap on the banner
     // opens AppGallery for them instead. Huawei's own browser, and apps like
     // Facebook on a Huawei phone, say "Huawei" in the browser's ID text.
     const heroLink = document.querySelector('.hero-link');
-    if (heroLink && /huawei|harmonyos/i.test(navigator.userAgent || '')) {
+    if (heroLink && document.documentElement.classList.contains('apple')) {
+      heroLink.href = 'https://apps.apple.com/app/id6826737635';
+    } else if (heroLink && /huawei|harmonyos/i.test(navigator.userAgent || '')) {
       heroLink.href = 'https://appgallery.huawei.com/app/C118849817';
     }
   </script>
