@@ -28,14 +28,20 @@
        iPhones and iPads (an iPad can call itself a Mac, so a touch screen gives it
        away) are marked first, before anything is drawn: if one stays on the page,
        it sees only the App Store badge, and a tap on the banner opens the App
-       Store too. Apple doesn't want iPhone users sent to other stores. -->
+       Store too. Apple doesn't want iPhone users sent to other stores.
+
+       The link-preview robots all say "bot", "preview" or one of the other
+       words below in their browser ID text (iMessage's says
+       facebookexternalhit). Telegram's and X's own in-app browsers say
+       Telegram and Twitter too, so those two words are left out, as on the
+       game pages: their robots (TelegramBot, Twitterbot) are caught by "bot". -->
   <script>
     (function () {
       var ua = navigator.userAgent || '';
       var apple = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
       if (apple) document.documentElement.classList.add('apple');
       if (/[?&]stay\b/.test(location.search)) return;
-      if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp|telegram|slack|discord|twitter|linkedin|skype/i.test(ua)) return;
+      if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|discord|linkedin|skype/i.test(ua)) return;
       if (apple) {
         location.replace('https://apps.apple.com/app/id6826737635');
       } else if (/huawei|harmonyos/i.test(ua)) {
