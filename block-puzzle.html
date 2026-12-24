@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block Puzzle in Puzzle Club: Fun Games</title>
+  <meta name="description" content="Fit the blocks. Fill a row or column to clear it. Free on iPhone and Android.">
+  <link rel="canonical" href="https://mubarak483.github.io/block-puzzle">
+
+  <!-- The Block Puzzle card: what WhatsApp, Messenger, iMessage, Telegram and
+       the rest show when a player shares a Block Puzzle win from the app (the
+       app's own Block Puzzle card, under the name). The whole card is the link,
+       so a tap anywhere on it opens this page, which sends the phone on to
+       its store. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puzzle Club: Fun Games">
+  <meta property="og:url" content="https://mubarak483.github.io/block-puzzle">
+  <meta property="og:title" content="Block Puzzle in Puzzle Club: Fun Games">
+  <meta property="og:description" content="Fit the blocks. Fill a row or column to clear it. Free on iPhone and Android.">
+  <meta property="og:image" content="https://mubarak483.github.io/card-block-puzzle.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Block Puzzle card from Puzzle Club: Fun Games: fit the blocks. Fill a row or column to clear it">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mubarak483.github.io/card-block-puzzle.jpg">
+
+  <!-- Phones go straight to their store as soon as this page opens, as on
+       the home page: the App Store on iPhones and iPads, AppGallery on Huawei
+       phones, Google Play on other Android phones. Link previews never run
+       this, so the shared card stays the same. Computers stay on the page.
+       To see the page itself on a phone, add ?stay to the address.
+
+       The link-preview robots all say "bot", "preview" or one of the other
+       words below in their browser ID text (iMessage's says
+       facebookexternalhit). Telegram's and X's own in-app browsers say
+       Telegram and Twitter too, so those two words are left out: their
+       robots (TelegramBot, Twitterbot) are caught by "bot". -->
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var apple = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      if (apple) document.documentElement.classList.add('apple');
+      if (/huawei|harmonyos/i.test(ua)) document.documentElement.classList.add('huawei');
+      if (/[?&]stay\b/.test(location.search)) return;
+      if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|discord|linkedin|skype/i.test(ua)) return;
+      if (apple) {
+        location.replace('https://apps.apple.com/app/id6826737635');
+      } else if (/huawei|harmonyos/i.test(ua)) {
+        location.replace('https://appgallery.huawei.com/app/C118849817');
+      } else if (/android/i.test(ua)) {
+        location.replace('https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Baloo Bhaijaan 2', 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #f1ebff 0%, #faf8ff 55%, #fff5fa 100%);
+      color: #3a2a5e;
+      line-height: 1.5;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 40px; }
+    a:focus-visible { outline: 3px solid #8a2be2; outline-offset: 3px; border-radius: 10px; }
+
+    /* The card picture, the same one the chat apps show, as one big link
+       to the store (see the script at the bottom). */
+    .card { display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 6px 0 #ddd3ff, 0 18px 40px rgba(91, 63, 214, 0.18); -webkit-tap-highlight-color: transparent; }
+    .card img { display: block; width: 100%; height: auto; }
+    h1 { margin: 30px 0 6px; color: #5b3fd6; font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 800; line-height: 1.1; }
+    .lede { margin: 0 0 22px; font-size: 1.15rem; font-weight: 600; color: #5b4b7d; max-width: 46ch; }
+
+    /* The three stores, the badge pictures from the home page. If a badge
+       picture is missing, its link shows as a plain button instead. Apple
+       devices see only the App Store badge; Huawei phones see AppGallery
+       first. */
+    .stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .store { display: inline-block; line-height: 0; border-radius: 10px; }
+    .store img { display: block; height: 54px; width: auto; }
+    .store .btn { display: none; height: 54px; padding: 0 22px; border-radius: 10px; align-items: center; line-height: 1; text-decoration: none; font-weight: 800; font-size: 1.05rem; background: #82dd8e; color: #14532d; box-shadow: 0 3px 0 #52af58; }
+    .store.no-badge img { display: none; }
+    .store.no-badge .btn { display: inline-flex; }
+    .btn.apple-store { background: #000; color: #fff; box-shadow: 0 3px 0 #444; }
+    .btn.gallery { background: #cf0a2c; color: #fff; box-shadow: 0 3px 0 #9e0822; }
+    html.apple .store:not(.app-store) { display: none; }
+    html.huawei .store.app-gallery { order: -1; }
+
+    footer { margin-top: 34px; font-size: 1rem; font-weight: 600; color: #6b5a92; }
+    footer a { color: #6d28d9; margin-right: 18px; }
+    @media (max-width: 420px) {
+      main { padding: 20px 14px 32px; }
+      .card { border-radius: 16px; }
+      .store img, .store .btn { height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="card" id="card" href="https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles" aria-label="Get Puzzle Club: Fun Games">
+      <img src="card-block-puzzle.jpg" width="1200" height="630" alt="The Block Puzzle card from Puzzle Club: Fun Games: fit the blocks. Fill a row or column to clear it">
+    </a>
+    <h1>Puzzle Club: Fun Games</h1>
+    <p class="lede">Block Puzzle and more puzzle games in one free app, for iPhone and Android.</p>
+    <div class="stores">
+      <a class="store app-store" href="https://apps.apple.com/app/id6826737635">
+        <img src="app-store-badge.svg" alt="Download on the App Store" onerror="this.parentNode.classList.add('no-badge')"><span class="btn apple-store">Download on the App Store</span>
+      </a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles">
+        <img src="google-play-badge.png" alt="Get it on Google Play" onerror="this.parentNode.classList.add('no-badge')"><span class="btn">Get it on Google Play</span>
+      </a>
+      <a class="store app-gallery" href="https://appgallery.huawei.com/app/C118849817">
+        <img src="appgallery-badge.png" alt="Get it on AppGallery" onerror="this.parentNode.classList.add('no-badge')"><span class="btn gallery">Get it on AppGallery</span>
+      </a>
+    </div>
+    <footer>
+      <a href="./?stay">More about Puzzle Club</a>
+      <a href="https://sites.google.com/view/puzzleclub-privacy-policy">Privacy policy</a>
+    </footer>
+  </main>
+  <script>
+    // The card opens the App Store on iPhones and iPads, AppGallery on
+    // Huawei phones, and Google Play everywhere else.
+    (function () {
+      var card = document.getElementById('card');
+      var root = document.documentElement.classList;
+      if (root.contains('apple')) card.href = 'https://apps.apple.com/app/id6826737635';
+      else if (root.contains('huawei')) card.href = 'https://appgallery.huawei.com/app/C118849817';
+    })();
+  </script>
+</body>
+</html>
