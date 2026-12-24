@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Puzzle Club: Fun Crosswords</title>
-  <meta name="description" content="Puzzle Club: Fun Crosswords. Crosswords made by hand: check as you go and learn new words. Free to play.">
+  <title>Puzzle Club: Fun Games</title>
+  <meta name="description" content="Puzzle Club: Fun Games. Nonogram, Crossmath, Sudoku, Crowns, Block Puzzle, Word Search, Word Connect, Word Guess, Crossword and Quiz, all free in one app.">
 
   <!-- Link previews: what Facebook, WhatsApp, X and others show when this
        page's link is shared (a big picture, the name and one line). -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Puzzle Club">
+  <meta property="og:site_name" content="Puzzle Club: Fun Games">
   <meta property="og:url" content="https://mubarak483.github.io/">
-  <meta property="og:title" content="Puzzle Club: Fun Crosswords">
-  <meta property="og:description" content="Fun crosswords, made by hand. Check as you go and learn new words. Free to play.">
-  <meta property="og:image" content="https://mubarak483.github.io/og-image-v5.png">
+  <meta property="og:title" content="Puzzle Club: Fun Games">
+  <meta property="og:description" content="Puzzles, word games and quizzes, all free in one app.">
+  <meta property="og:image" content="https://mubarak483.github.io/og-image-v6.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Puzzle Club: fun crosswords, made by hand">
+  <meta property="og:image:alt" content="Puzzle Club: Fun Games, with the card of each of its games">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Phones go straight to their store as soon as this page opens: the App Store
@@ -72,7 +72,8 @@
     a { color: inherit; }
     a:focus-visible, .play:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
 
-    /* ── Hero: the name, one line about the game, and a real mini crossword ── */
+    /* ── Hero: the name, Fun Games, one line about the app, the store badges,
+       and the game cards, as they look on the app's home screen ── */
     .hero {
       position: relative;
       background: radial-gradient(circle at 80% 45%, var(--plum) 0, rgba(52, 25, 107, 0) 420px), var(--night);
@@ -86,12 +87,17 @@
       position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1;
       -webkit-tap-highlight-color: transparent;
     }
-    .hero-inner {
-      max-width: 1040px; margin: 0 auto; padding: 72px 28px 80px;
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center;
+    .hero-inner { max-width: 1040px; margin: 0 auto; padding: 64px 28px 72px; }
+    h1 { font-weight: 800; font-size: clamp(3rem, 7vw, 5rem); line-height: 0.95; letter-spacing: -1px; margin: 0; text-shadow: 0 4px 0 #5b3fd6; }
+    /* "Fun Games", the second half of the name, on a yellow sticker, as on
+       the app's link pictures and feature graphic */
+    .sticker {
+      display: inline-block; margin: 16px 0 0; padding: 3px 16px 1px; border-radius: 14px;
+      background: linear-gradient(180deg, #ffe066, #ffc53d); color: #3b2400;
+      font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15;
+      box-shadow: 0 4px 0 #d99a00; transform: rotate(-2.5deg); transform-origin: left center;
     }
-    h1 { font-weight: 800; font-size: clamp(3rem, 7vw, 5rem); line-height: 0.95; letter-spacing: -1px; margin: 0; }
-    .lede { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 600; color: var(--lavender); margin: 18px 0 32px; max-width: 26ch; line-height: 1.3; }
+    .lede { font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 600; color: var(--lavender); margin: 18px 0 28px; max-width: 36em; line-height: 1.3; }
     .play {
       display: inline-block; text-decoration: none;
       background: var(--green); color: #14532d;
@@ -120,18 +126,19 @@
     /* iPhones and iPads see only the App Store badge. */
     html.apple .store:not(.app-store) { display: none; }
 
-    .grid { display: grid; grid-template-columns: repeat(7, 48px); grid-template-rows: repeat(7, 48px); gap: 6px; }
-    .c {
-      position: relative; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1.5rem; line-height: 1; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    /* The game cards: pictures of the app's home screen cards (game-*.webp,
+       next to this page), in the home screen's order, five to a row on a
+       computer and two on a phone. A thin light edge keeps the darker cards
+       apart from the banner. They're under the banner's link, so a tap on
+       one opens the store too. */
+    .games {
+      list-style: none; margin: 48px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 14px;
     }
-    .c.blank { background: none; box-shadow: none; }
-    .c.open { background: var(--lavender); color: #3a2a5e; }
-    .c.done { background: var(--green); color: #14532d; }
-    .c.path { background: var(--violet); color: #fff; }
-    .c.path.done { background: var(--green-deep); color: #14532d; }
-    .c.cursor { background: #5a1aa6; box-shadow: inset 0 0 0 3px #f3ecff, 0 2px 0 rgba(0, 0, 0, 0.25); }
-    .c .n { position: absolute; top: 3px; left: 5px; font-size: 0.7rem; font-weight: 700; opacity: 0.85; }
+    .games img {
+      display: block; width: 100%; height: auto;
+      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 6px 10px rgba(8, 3, 24, 0.45));
+    }
 
     /* ── How it plays ── */
     .about { max-width: 1040px; margin: 0 auto; padding: 64px 28px 24px; }
@@ -147,15 +154,16 @@
     footer p { margin: 6px 0; }
     footer a { color: var(--violet); font-weight: 600; }
 
+    @media (max-width: 900px) {
+      .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; max-width: 600px; margin-top: 40px; }
+    }
     @media (max-width: 760px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 48px 22px 56px; }
-      .grid { grid-template-columns: repeat(7, 40px); grid-template-rows: repeat(7, 40px); gap: 5px; justify-self: start; }
-      .c { font-size: 1.25rem; border-radius: 8px; }
+      .hero-inner { padding: 48px 22px 56px; }
       .about, footer { padding-left: 22px; padding-right: 22px; }
     }
     @media (max-width: 360px) {
-      .grid { grid-template-columns: repeat(7, 34px); grid-template-rows: repeat(7, 34px); gap: 4px; }
-      .c { font-size: 1.05rem; }
+      .hero-inner, .about, footer { padding-left: 14px; padding-right: 14px; }
+      .games { gap: 10px 8px; }
     }
   </style>
 </head>
@@ -167,7 +175,8 @@
     <div class="hero-inner">
       <div>
         <h1>Puzzle Club</h1>
-        <p class="lede">Fun crosswords, made by hand.</p>
+        <p class="sticker">Fun Games</p>
+        <p class="lede">Puzzles, word games and quizzes, all free in one app.</p>
         <div class="stores">
           <a class="store app-store" href="https://apps.apple.com/app/id6826737635">
             <img src="app-store-badge.svg" alt="Download on the App Store" onerror="this.parentNode.classList.add('no-badge')"><span class="play apple-store">Download on the App Store</span>
@@ -180,18 +189,28 @@
           </a>
         </div>
       </div>
-      <!-- A real mini crossword in the game's colors: PUZZLE, LETTERS and RELAX
-           across; POOL, LIFE and TIDE down. Decorative, so hidden from screen readers. -->
-      <div class="grid" id="grid" aria-hidden="true"></div>
+      <!-- The game cards, in the home screen's order. -->
+      <ul class="games">
+        <li><img src="game-nonogram.webp" width="520" height="307" alt="Nonogram: use the numbers to find the hidden picture."></li>
+        <li><img src="game-crossmath.webp" width="520" height="307" alt="Crossmath: put the numbers back so every sum works."></li>
+        <li><img src="game-sudoku.webp" width="520" height="307" alt="Sudoku: classic number puzzles, from Easy to Expert."></li>
+        <li><img src="game-crowns.webp" width="520" height="307" alt="Crowns: one crown in every row, column and color."></li>
+        <li><img src="game-block-puzzle.webp" width="520" height="307" alt="Block Puzzle: fit the blocks. Fill a row or column to clear it."></li>
+        <li><img src="game-word-search.webp" width="520" height="307" alt="Word Search: find the hidden words, a new theme each time."></li>
+        <li><img src="game-word-connect.webp" width="520" height="307" alt="Word Connect: swipe the letters to make words."></li>
+        <li><img src="game-word-guess.webp" width="520" height="307" alt="Word Guess: guess the word in six tries."></li>
+        <li><img src="game-crossword.webp" width="520" height="307" alt="Crossword: solve the grid, clue by clue."></li>
+        <li><img src="game-quiz.webp" width="520" height="307" alt="Quiz: vocabulary, grammar, sports, science, math, history and geography, against the clock."></li>
+      </ul>
     </div>
   </header>
 
   <main class="about">
     <h2>How it plays</h2>
     <ul class="points">
-      <li>Hand-made crosswords with clear, friendly clues, to solve at your own pace.</li>
-      <li>Check your letters as you go: the correct ones turn green.</li>
-      <li>Stuck on a word? Watch a short ad to reveal a letter. New puzzles are added regularly.</li>
+      <li>Pick a game from its card: Nonogram, Crossmath, Sudoku, Crowns, Block Puzzle, Word Search, Word Connect, Word Guess, Crossword or Quiz.</li>
+      <li>Play at your own pace: each game keeps your place for next time.</li>
+      <li>Stuck? Use a hint, paid with the coins you win as you play, or watch a short video.</li>
     </ul>
   </main>
 
@@ -202,22 +221,6 @@
   </footer>
 
   <script>
-    const rows = ['PUZZLE.', 'O...I..', 'O...F..', 'LETTERS', '...I...', '...D...', '..RELAX'];
-    const nums = { '0,0': 1, '0,4': 2, '3,0': 3, '3,3': 4, '6,2': 5 };
-    const done = new Set(['0,0','0,1','0,2','0,3','0,4','0,5','3,0','3,1','3,2','3,3','3,4','3,5','3,6','6,2','6,3','6,4','6,5','6,6']);
-    const path = new Set(['3,3', '4,3', '5,3', '6,3']);
-    const shown = new Set(['4,3']);
-    const cursor = '5,3';
-    const g = document.getElementById('grid');
-    rows.forEach((row, r) => [...row].forEach((ch, c) => {
-      const k = r + ',' + c, d = document.createElement('div');
-      if (ch === '.') { d.className = 'c blank'; g.appendChild(d); return; }
-      d.className = 'c ' + (path.has(k) ? 'path' : 'open') + (done.has(k) ? ' done' : '') + (k === cursor ? ' cursor' : '');
-      if (done.has(k) || shown.has(k)) d.append(ch);
-      if (nums[k]) { const n = document.createElement('span'); n.className = 'n'; n.textContent = nums[k]; d.appendChild(n); }
-      g.appendChild(d);
-    }));
-
     // iPhones and iPads: a tap on the banner opens the App Store.
     // Huawei phones: most newer ones have no Google Play, so a tap on the banner
     // opens AppGallery for them instead. Huawei's own browser, and apps like
