@@ -10,8 +10,8 @@
   <!-- The Sort Puzzle card: what WhatsApp, Messenger, iMessage, Telegram and
        the rest show when a player shares a Sort Puzzle win from the app (the
        app's own Sort Puzzle card, under the name). The whole card is the link,
-       so a tap anywhere on it opens this page, which sends the phone on to
-       its store. -->
+       so a tap anywhere on it opens this page, which sends the person on to
+       the home page, among every game's card. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Puzzle Club: Fun Games">
   <meta property="og:url" content="https://mubarak483.github.io/sort-puzzle">
@@ -25,11 +25,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mubarak483.github.io/card-sort-puzzle.jpg">
 
-  <!-- Phones go straight to their store as soon as this page opens, as on
-       the home page: the App Store on iPhones and iPads, AppGallery on Huawei
-       phones, Google Play on other Android phones. Link previews never run
-       this, so the shared card stays the same. Computers stay on the page.
-       To see the page itself on a phone, add ?stay to the address.
+  <!-- People go straight on to the home page as this page opens, phones and
+       computers alike, with this game's name in the address
+       (/?from=sort-puzzle): they land among every game's card, this one lit up,
+       and a tap there opens their store. Link previews never run this, so
+       the shared card stays the Sort Puzzle card. Without JavaScript this page is
+       what's seen: the card and the three store badges. To see it with
+       JavaScript, add ?stay to the address.
 
        The link-preview robots all say "bot", "preview" or one of the other
        words below in their browser ID text (iMessage's says
@@ -44,13 +46,7 @@
       if (/huawei|harmonyos/i.test(ua)) document.documentElement.classList.add('huawei');
       if (/[?&]stay\b/.test(location.search)) return;
       if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|discord|linkedin|skype/i.test(ua)) return;
-      if (apple) {
-        location.replace('https://apps.apple.com/app/id6826737635');
-      } else if (/huawei|harmonyos/i.test(ua)) {
-        location.replace('https://appgallery.huawei.com/app/C118849817');
-      } else if (/android/i.test(ua)) {
-        location.replace('https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles');
-      }
+      location.replace('/?from=sort-puzzle');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,13 +115,14 @@
       </a>
     </div>
     <footer>
-      <a href="./?stay">More about Puzzle Club</a>
+      <a href="./">More about Puzzle Club</a>
       <a href="https://sites.google.com/view/puzzleclub-privacy-policy">Privacy policy</a>
     </footer>
   </main>
   <script>
-    // The card opens the App Store on iPhones and iPads, AppGallery on
-    // Huawei phones, and Google Play everywhere else.
+    // Seen without JavaScript's redirect (?stay): the card opens the App
+    // Store on iPhones and iPads, AppGallery on Huawei phones, and Google
+    // Play everywhere else.
     (function () {
       var card = document.getElementById('card');
       var root = document.documentElement.classList;

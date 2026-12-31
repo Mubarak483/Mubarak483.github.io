@@ -19,36 +19,26 @@
   <meta property="og:image:alt" content="Puzzle Club: Fun Games, with the card of each of its games">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Phones go straight to their store as soon as this page opens: the App Store
-       on iPhones and iPads, AppGallery on Huawei phones, Google Play on other
-       Android phones. Link previews (WhatsApp, Facebook and the rest) never run
-       this, so the shared card stays the same. Computers stay on the page. To see
-       the page itself on a phone, add ?stay to the address: mubarak483.github.io/?stay
+  <!-- Everyone stays on this page, phones too, so the first thing they see is
+       every game's card: a tap anywhere on the dark banner (the cards too) or
+       on a store badge then opens their store. The game pages, where each
+       game's "Share your win" link goes (sudoku.html and the rest), send
+       people here as well, with that game's name in the address
+       (?from=sudoku), and that game's card lights up (see the script at the
+       bottom).
 
        iPhones and iPads (an iPad can call itself a Mac, so a touch screen gives it
-       away) are marked first, before anything is drawn: if one stays on the page,
-       it sees only the App Store badge, and a tap on the banner opens the App
-       Store too. Apple doesn't want iPhone users sent to other stores.
-
-       The link-preview robots all say "bot", "preview" or one of the other
-       words below in their browser ID text (iMessage's says
-       facebookexternalhit). Telegram's and X's own in-app browsers say
-       Telegram and Twitter too, so those two words are left out, as on the
-       game pages: their robots (TelegramBot, Twitterbot) are caught by "bot". -->
+       away) are marked first, before anything is drawn: they see only the App
+       Store badge, and a tap on the banner opens the App Store. Apple doesn't want
+       iPhone users sent to other stores. Huawei phones are marked too: most newer
+       ones have no Google Play, so the AppGallery badge comes first for them, and
+       a tap on the banner opens AppGallery. -->
   <script>
     (function () {
       var ua = navigator.userAgent || '';
-      var apple = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-      if (apple) document.documentElement.classList.add('apple');
-      if (/[?&]stay\b/.test(location.search)) return;
-      if (/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|discord|linkedin|skype/i.test(ua)) return;
-      if (apple) {
-        location.replace('https://apps.apple.com/app/id6826737635');
-      } else if (/huawei|harmonyos/i.test(ua)) {
-        location.replace('https://appgallery.huawei.com/app/C118849817');
-      } else if (/android/i.test(ua)) {
-        location.replace('https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles');
-      }
+      var root = document.documentElement.classList;
+      if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) root.add('apple');
+      else if (/huawei|harmonyos/i.test(ua)) root.add('huawei');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,10 +75,10 @@
       background: radial-gradient(circle at 80% 45%, var(--plum) 0, rgba(52, 25, 107, 0) 420px), var(--night);
       color: #f3ecff;
     }
-    /* The whole dark banner is one big link: a tap anywhere on it opens Google
-       Play (AppGallery on Huawei phones, the App Store on iPhones and iPads, see
-       the script at the bottom). The store badges sit on top of it (z-index 2),
-       so each still opens its own store. */
+    /* The whole dark banner is one big link: a tap anywhere on it, the game
+       cards included, opens Google Play (AppGallery on Huawei phones, the App
+       Store on iPhones and iPads, see the script at the bottom). The store
+       badges sit on top of it (z-index 2), so each still opens its own store. */
     .hero-link {
       position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1;
       -webkit-tap-highlight-color: transparent;
@@ -129,8 +119,10 @@
     .play.gallery:hover { background: #b8092a; }
     .play.apple-store { background: #000; color: #fff; box-shadow: 0 3px 0 #444; }
     .play.apple-store:hover { background: #222; }
-    /* iPhones and iPads see only the App Store badge. */
+    /* iPhones and iPads see only the App Store badge; Huawei phones see the
+       AppGallery one first. */
     html.apple .store:not(.app-store) { display: none; }
+    html.huawei .store.app-gallery { order: -1; }
 
     /* The game cards: pictures of the app's home screen cards (game-*.webp,
        next to this page), in the home screen's order, four to a row on a
@@ -145,6 +137,22 @@
       display: block; width: 100%; height: auto;
       filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 6px 10px rgba(8, 3, 24, 0.45));
     }
+    /* The game a "Share your win" link came from (?from=sudoku, see the script
+       at the bottom): its card ringed in gold light, and it swells gently
+       twice, so the eye goes to the game in the picture that was tapped. */
+    .games li.shared img {
+      filter: drop-shadow(0 0 1.5px #fff3b0) drop-shadow(0 0 10px rgba(255, 210, 74, 0.95)) drop-shadow(0 6px 10px rgba(8, 3, 24, 0.45));
+      animation: shared-swell 1.3s ease-in-out 0.5s 2;
+    }
+    @keyframes shared-swell { 50% { transform: scale(1.045); } }
+    @media (prefers-reduced-motion: reduce) {
+      .games li.shared img { animation: none; }
+    }
+
+    /* Under the cards: the stores again, for whoever has looked through
+       them all. */
+    .more { margin: 40px 0 0; }
+    .more-line { margin: 0 0 16px; font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 800; color: #f3ecff; line-height: 1.3; text-wrap: balance; }
 
     /* ── How it plays ── */
     .about { max-width: 1040px; margin: 0 auto; padding: 64px 28px 24px; }
@@ -190,7 +198,7 @@
           <a class="store" href="https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles">
             <img src="google-play-badge.png" alt="Get it on Google Play" onerror="this.parentNode.classList.add('no-badge')"><span class="play">Get it on Google Play</span>
           </a>
-          <a class="store" href="https://appgallery.huawei.com/app/C118849817">
+          <a class="store app-gallery" href="https://appgallery.huawei.com/app/C118849817">
             <img src="appgallery-badge.png" alt="Get it on AppGallery" onerror="this.parentNode.classList.add('no-badge')"><span class="play gallery">Get it on AppGallery</span>
           </a>
         </div>
@@ -210,6 +218,21 @@
         <li><img src="game-crossword.webp" width="520" height="307" alt="Crossword: solve the grid, clue by clue."></li>
         <li><img src="game-quiz.webp" width="520" height="307" alt="Quiz: vocabulary, grammar, sports, science, math, history and geography, against the clock."></li>
       </ul>
+      <!-- The stores again, under the cards. -->
+      <div class="more">
+        <p class="more-line">Every one of these games, free in one app:</p>
+        <div class="stores">
+          <a class="store app-store" href="https://apps.apple.com/app/id6826737635">
+            <img src="app-store-badge.svg" alt="Download on the App Store" onerror="this.parentNode.classList.add('no-badge')"><span class="play apple-store">Download on the App Store</span>
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.mubarak.englisharabicpuzzles">
+            <img src="google-play-badge.png" alt="Get it on Google Play" onerror="this.parentNode.classList.add('no-badge')"><span class="play">Get it on Google Play</span>
+          </a>
+          <a class="store app-gallery" href="https://appgallery.huawei.com/app/C118849817">
+            <img src="appgallery-badge.png" alt="Get it on AppGallery" onerror="this.parentNode.classList.add('no-badge')"><span class="play gallery">Get it on AppGallery</span>
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -234,11 +257,18 @@
     // opens AppGallery for them instead. Huawei's own browser, and apps like
     // Facebook on a Huawei phone, say "Huawei" in the browser's ID text.
     const heroLink = document.querySelector('.hero-link');
-    if (heroLink && document.documentElement.classList.contains('apple')) {
+    const root = document.documentElement.classList;
+    if (heroLink && root.contains('apple')) {
       heroLink.href = 'https://apps.apple.com/app/id6826737635';
-    } else if (heroLink && /huawei|harmonyos/i.test(navigator.userAgent || '')) {
+    } else if (heroLink && root.contains('huawei')) {
       heroLink.href = 'https://appgallery.huawei.com/app/C118849817';
     }
+
+    // Sent here by a game page (a "Share your win" link): that game's card
+    // lights up. ?from=sudoku lights game-sudoku.webp.
+    const from = (location.search.match(/[?&]from=([a-z-]+)/) || [])[1];
+    const shared = from && document.querySelector('.games img[src="game-' + from + '.webp"]');
+    if (shared) shared.parentNode.classList.add('shared');
   </script>
 </body>
 </html>
