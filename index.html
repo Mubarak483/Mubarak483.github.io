@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Puzzle Club: Fun Games</title>
-  <meta name="description" content="Puzzle Club: Fun Games. Nonogram, Crossmath, Sudoku, Trail, Sort Puzzle, Crowns, Block Puzzle, Word Search, Word Connect, Word Guess, Crossword and Quiz, all free in one app.">
+  <meta name="description" content="Puzzle Club: Fun Games. Nonogram, Crossmath, Number Tiles, Sudoku, Trail, Sort Puzzle, Crowns, Block Puzzle, Word Search, Word Connect, Word Guess, Crossword and Quiz, all free in one app.">
 
   <!-- Link previews: what Facebook, WhatsApp, X and others show when this
        page's link is shared (a big picture, the name and one line). -->
@@ -126,13 +126,15 @@
 
     /* The game cards: pictures of the app's home screen cards (game-*.webp,
        next to this page), in the home screen's order, four to a row on a
-       computer (three rows of four) and two on a phone. A thin light edge
-       keeps the darker cards apart from the banner. They're under the
-       banner's link, so a tap on one opens the store too. */
+       computer and two on a phone. A last row that isn't full sits in the
+       middle. A thin light edge keeps the darker cards apart from the
+       banner. They're under the banner's link, so a tap on one opens the
+       store too. */
     .games {
       list-style: none; margin: 48px 0 0; padding: 0;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 14px;
     }
+    .games li { flex: 0 0 calc((100% - 3 * 14px) / 4); min-width: 0; }
     .games img {
       display: block; width: 100%; height: auto;
       filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 6px 10px rgba(8, 3, 24, 0.45));
@@ -169,7 +171,8 @@
     footer a { color: var(--violet); font-weight: 600; }
 
     @media (max-width: 900px) {
-      .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; max-width: 600px; margin-top: 40px; }
+      .games { gap: 12px 10px; max-width: 600px; margin-top: 40px; }
+      .games li { flex-basis: calc((100% - 10px) / 2); }
     }
     @media (max-width: 760px) {
       .hero-inner { padding: 48px 22px 56px; }
@@ -178,6 +181,7 @@
     @media (max-width: 360px) {
       .hero-inner, .about, footer { padding-left: 14px; padding-right: 14px; }
       .games { gap: 10px 8px; }
+      .games li { flex-basis: calc((100% - 8px) / 2); }
     }
   </style>
 </head>
@@ -207,6 +211,7 @@
       <ul class="games">
         <li><img src="game-nonogram.webp" width="520" height="307" alt="Nonogram: use the numbers to find the hidden picture."></li>
         <li><img src="game-crossmath.webp" width="520" height="307" alt="Crossmath: put the numbers back so every sum works."></li>
+        <li><img src="game-number-tiles.webp" width="520" height="307" alt="Number Tiles: join matching numbers. How big can you go?"></li>
         <li><img src="game-sudoku.webp" width="520" height="307" alt="Sudoku: classic number puzzles, from Easy to Expert."></li>
         <li><img src="game-trail.webp" width="520" height="307" alt="Trail: join the numbers in order, through every square."></li>
         <li><img src="game-sort-puzzle.webp" width="520" height="307" alt="Sort Puzzle: sort the balls so each tube holds one color."></li>
@@ -239,7 +244,7 @@
   <main class="about">
     <h2>How it plays</h2>
     <ul class="points">
-      <li>Pick a game from its card: Nonogram, Crossmath, Sudoku, Trail, Sort Puzzle, Crowns, Block Puzzle, Word Search, Word Connect, Word Guess, Crossword or Quiz.</li>
+      <li>Pick a game from its card: Nonogram, Crossmath, Number Tiles, Sudoku, Trail, Sort Puzzle, Crowns, Block Puzzle, Word Search, Word Connect, Word Guess, Crossword or Quiz.</li>
       <li>Play at your own pace: each game keeps your place for next time.</li>
       <li>Stuck? Use a hint, paid with the coins you win as you play, or watch a short video.</li>
     </ul>
