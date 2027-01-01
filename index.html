@@ -85,11 +85,11 @@
     }
     .hero-inner { max-width: 1040px; margin: 0 auto; padding: 64px 28px 72px; }
     /* The app's logo (logo-badge.webp, next to this page), rounded as on a
-       phone's home screen, beside the name; above it on a phone held
-       upright, where there isn't room beside it. */
-    .brand { display: flex; align-items: center; gap: 26px; }
+       phone's home screen, in the same place on every screen: at the top,
+       above the name and lined up with it, growing with the name. */
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
     .logo {
-      flex: none; display: block; width: clamp(104px, 11vw, 128px); height: auto;
+      flex: none; display: block; width: clamp(84px, 11vw, 120px); height: auto;
       border-radius: 23%;
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16), 0 10px 22px rgba(8, 3, 24, 0.55);
     }
@@ -186,10 +186,6 @@
     @media (max-width: 760px) {
       .hero-inner { padding: 48px 22px 56px; }
       .about, footer { padding-left: 22px; padding-right: 22px; }
-    }
-    @media (max-width: 520px) {
-      .brand { flex-direction: column; align-items: flex-start; gap: 18px; }
-      .logo { width: 84px; }
     }
     @media (max-width: 360px) {
       .hero-inner, .about, footer { padding-left: 14px; padding-right: 14px; }
